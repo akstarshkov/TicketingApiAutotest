@@ -60,7 +60,6 @@ public class CreateTicketTest extends BaseTestCase {
     }
 
     @Test
-
     @DisplayName("Некорректный формат данных")
     public void returnBadRequestForInvalidDataFormat(){
         Map<String, Object> requestBody = DataHelper.getBaseBody();
