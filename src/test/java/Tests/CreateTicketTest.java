@@ -1,5 +1,6 @@
 package Tests;
 
+import io.qameta.allure.*;
 import io.restassured.response.Response;
 import Core.BaseTestCase;
 import lib.Assertions;
@@ -10,7 +11,10 @@ import org.junit.jupiter.params.provider.ValueSource;
 import Helpers.DataHelper;
 import java.util.Map;
 
-@TestInstance(TestInstance.Lifecycle.PER_CLASS) //анотация помогает создавать одну сессию на все тесты данного класса
+@Epic("Ticketing API")
+@Feature("Создание тикета")
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)//анотация помогает создавать одну сессию на все тесты данного класса
+
 public class CreateTicketTest extends BaseTestCase {
 
 
@@ -23,6 +27,7 @@ public class CreateTicketTest extends BaseTestCase {
     @ParameterizedTest(name = "Создание тикета для: {1}")
     @MethodSource("Helpers.DataHelper#modeTypeProvider")
     @DisplayName("Проверка создания тикета с различными modeType")
+    @Description("Проверка, что API корректно создаёт тикеты для разных значений поля 'mode'")
 
     public void createTicket(String modeType, String displayName){
 
@@ -46,6 +51,7 @@ public class CreateTicketTest extends BaseTestCase {
             "matchStateFormationMethod"
     })
     @DisplayName("Проверка 400 при отсутствии обязательного поля в теле запроса")
+    @Description("Проверяет, что API возвращает 400 при удалении обязательного поля")
     public void checkRequiredFieldMissing(String missingField){
 
         Map<String, Object> requestBody = DataHelper.getBaseBody();
@@ -61,6 +67,7 @@ public class CreateTicketTest extends BaseTestCase {
 
     @Test
     @DisplayName("Некорректный формат данных")
+    @Description("Проверяет, что при некорректном типе данных возвращается 400 Bad Request")
     public void returnBadRequestForInvalidDataFormat(){
         Map<String, Object> requestBody = DataHelper.getBaseBody();
 
@@ -78,6 +85,7 @@ public class CreateTicketTest extends BaseTestCase {
 
     @Test
     @DisplayName("Проверка допустимых категорий обращений для Live")
+    @Description("Проверяет, что недопустимые категории для Live вызывают ошибку 400")
     public void validateAllowedCategoriesForLiveTickets(){
 
         Map<String, Object> requestBody = DataHelper.getBaseBody();
@@ -95,6 +103,7 @@ public class CreateTicketTest extends BaseTestCase {
 
     @Test
     @DisplayName("Создание тикета по Prematch без обязательных полей для Live")
+    @Description("Проверяет успешное создание тикета Prematch без полей, обязательных только для Live")
     public void createTicketWithoutFieldForLive(){
 
         Map<String, Object> requestBody = DataHelper.getBaseBody();

@@ -2,6 +2,10 @@ package Tests;
 
 import Core.BaseTestCase;
 import Helpers.DataHelper;
+import io.qameta.allure.Description;
+import io.qameta.allure.Epic;
+import io.qameta.allure.Feature;
+import io.qameta.allure.Story;
 import io.restassured.response.Response;
 import lib.Assertions;
 import org.junit.jupiter.api.DisplayName;
@@ -14,11 +18,17 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@Epic("Ticketing API Auth")
+@Feature("Проверка прав авторизации при создании тикета")
+
 public class AuthCheckerTest extends BaseTestCase {
 
     @ParameterizedTest(name = "Авторизация: {1}")
     @MethodSource("Helpers.DataHelper#getLoginAuth")
-    @DisplayName("Проверка авторизации")
+    @Description("Проверка, что API проверяет права пользователя")
+    @DisplayName("Проверка авторизации.")
+
+
 
 
     public void loginAuthForCreateTicket(String login, String description){
